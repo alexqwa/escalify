@@ -2,11 +2,41 @@
 
 import { MagnifyingGlassIcon, UserPlusIcon } from "@phosphor-icons/react";
 
+import { ProBanner } from "@/components/pro-banner";
 import { ColabCard } from "@/components/colab-card";
 
+import { columns, Colab } from "./columns";
+import { DataTable } from "./data-table";
+
+function getData(): Colab[] {
+  // Fetch data from your API here.
+  return [
+    {
+      id: "728ed52f",
+      status: "active",
+      name: "Alexandre Ferreira",
+      phone: "(61) 98450-0486",
+      sector: "Gerência",
+      shift: "Matutino",
+      timeOff: [0, 3],
+    },
+    {
+      id: "23123cawp",
+      status: "active",
+      name: "Caio Rufino",
+      phone: "(61) 98450-0486",
+      sector: "Gerência",
+      shift: "Matutino",
+      timeOff: [0, 3],
+    },
+  ];
+}
 export default function Collaborators() {
+  const data = getData();
+
   return (
     <div className="bg-background text-foreground min-h-full">
+      <ProBanner />
       <div className="flex flex-col gap-4 px-8 pt-10 pb-9 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="dark:text-foreground text-[36px] leading-[1.1] font-medium tracking-[-0.03em] text-[#052D2B]">
@@ -39,6 +69,11 @@ export default function Collaborators() {
             Novo colaborador
           </button>
         </div>
+
+        <div className="mx-auto mb-6">
+          <DataTable columns={columns} data={data} />
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <ColabCard

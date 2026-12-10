@@ -1,5 +1,6 @@
 "use client";
 
+import { ProBanner } from "@/components/pro-banner";
 import {
   LinkIcon,
   LockIcon,
@@ -12,6 +13,7 @@ import {
 export default function Onboarding() {
   return (
     <div className="bg-background text-foreground min-h-full">
+      <ProBanner />
       <div className="flex flex-col gap-4 px-8 pt-10 pb-9 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="dark:text-foreground text-[36px] leading-[1.1] font-medium tracking-[-0.03em] text-[#052D2B]">
