@@ -1,48 +1,8 @@
-import { usePathname } from "next/navigation";
+import { BellIcon, QuestionIcon } from "@phosphor-icons/react";
 
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { BellIcon, QuestionIcon, SunIcon } from "@phosphor-icons/react";
-
-const breadcrumbs = {
-  playground: [
-    {
-      name: "Onboarding",
-      url: "/dashboard/onboarding",
-    },
-  ],
-  overview: [
-    {
-      name: "Dashboard",
-      url: "/dashboard",
-    },
-    {
-      name: "Escalas",
-      url: "/dashboard/schedules",
-    },
-    {
-      name: "Colaboradores",
-      url: "/dashboard/collaborators",
-    },
-    {
-      name: "Calendário",
-      url: "/dashboard/calendar",
-    },
-    {
-      name: "Configurações",
-      url: "/dashboard/settings",
-    },
-  ],
-};
 
 export function NavHeader() {
-  const pathname = usePathname();
   const { isMobile } = useSidebar();
 
   return (
@@ -50,40 +10,6 @@ export function NavHeader() {
       <div className="mx-auto flex h-full items-center justify-between pr-4 pl-3">
         <div className="flex min-w-0 items-center gap-2">
           <SidebarTrigger variant={"outline"} />
-          <div className="bg-border mr-2 h-5 w-px" />
-          <Breadcrumb>
-            <BreadcrumbList className="text-muted-foreground flex min-w-0 flex-nowrap items-center gap-1.5 text-[14px] wrap-break-word sm:gap-2.5">
-              {breadcrumbs.playground.find((item) => item.url === pathname) ? (
-                <BreadcrumbItem className="inline-flex items-center gap-1.5">
-                  <BreadcrumbPage className="text-foreground block max-w-70 truncate font-medium">
-                    Onboarding
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              ) : (
-                <>
-                  {!isMobile && (
-                    <>
-                      <BreadcrumbItem className="inline-flex items-center gap-1.5">
-                        <BreadcrumbPage className="text-muted-foreground whitespace-nowrap">
-                          Overview
-                        </BreadcrumbPage>
-                      </BreadcrumbItem>
-                      <BreadcrumbSeparator />
-                    </>
-                  )}
-                  <BreadcrumbItem className="inline-flex items-center gap-1">
-                    <BreadcrumbPage className="text-foreground block max-w-70 truncate font-medium">
-                      {
-                        breadcrumbs.overview.find(
-                          (item) => item.url === pathname,
-                        )?.name
-                      }
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </>
-              )}
-            </BreadcrumbList>
-          </Breadcrumb>
         </div>
         <div className="flex items-center gap-2">
           <button

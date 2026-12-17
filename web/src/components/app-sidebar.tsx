@@ -15,10 +15,10 @@ import {
 import {
   GearSixIcon,
   CalendarIcon,
-  UserListIcon,
   CaretLeftIcon,
   HouseLineIcon,
   UsersThreeIcon,
+  ChartDonutIcon,
   RocketLaunchIcon,
 } from "@phosphor-icons/react";
 
@@ -39,30 +39,39 @@ const data = {
       url: "/dashboard",
       icon: HouseLineIcon,
       exact: true,
-      pro: false,
     },
     {
-      name: "Escalas",
-      url: "/dashboard/schedules",
-      icon: UserListIcon,
-      pro: false,
-    },
-    {
-      name: "Colaboradores",
-      url: "/dashboard/collaborators",
+      name: "Funcionários",
+      url: "/dashboard/employees",
       icon: UsersThreeIcon,
-      pro: false,
+      hasSubs: true,
+      subs: [
+        { name: "Diretório", url: "/dashboard/employees/directory" },
+        { name: "Equipes", url: "/dashboard/employees/teams" },
+      ],
     },
     {
-      name: "Calendário",
-      url: "/dashboard/calendar",
+      name: "Presença",
+      url: "/dashboard/attendance",
       icon: CalendarIcon,
-      pro: false,
+      hasSubs: true,
+      subs: [
+        { name: "Hoje", url: "/dashboard/attendance/today" },
+        { name: "Visão mensal", url: "/dashboard/attendance/calendar" },
+        { name: "Folgas", url: "/dashboard/attendance/shifts" },
+      ],
+    },
+    {
+      name: "Relatórios",
+      url: "/dashboard/reports",
+      icon: ChartDonutIcon,
+      hasSubs: true,
     },
     {
       name: "Configurações",
       url: "/dashboard/settings",
       icon: GearSixIcon,
+      hasSubs: true,
     },
   ],
 };
